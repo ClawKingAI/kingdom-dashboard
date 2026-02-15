@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 Kingdom Life Operations Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">👑</span>
+                <span class="logo-text">Kingdom Life</span>
+            </div>
+            <nav class="nav">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#tasks" class="nav-link">Tasks</a>
+                <a href="#logs" class="nav-link">Logs</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-icon" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </button>
+                <div class="status-indicator">
+                    <span class="status-dot online"></span>
+                    <span class="status-text">Live</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Operations</span> Dashboard
+                </h1>
+                <p class="hero-subtitle">Real-time command center for Kingdom Life ministry operations</p>
+                <div class="hero-stats">
+                    <div class="stat-card" data-animate="count">
+                        <span class="stat-value" data-target="12">0</span>
+                        <span class="stat-label">Active Projects</span>
+                    </div>
+                    <div class="stat-card" data-animate="count">
+                        <span class="stat-value" data-target="47">0</span>
+                        <span class="stat-label">Open Tasks</span>
+                    </div>
+                    <div class="stat-card" data-animate="count">
+                        <span class="stat-value" data-target="8">0</span>
+                        <span class="stat-label">Team Members</span>
+                    </div>
+                    <div class="stat-card" data-animate="count">
+                        <span class="stat-value" data-target="156">0</span>
+                        <span class="stat-label">Commits This Week</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Grid -->
+        <section class="dashboard-grid" id="dashboard">
+            <!-- GitHub Status Card -->
+            <div class="card card-large" id="githubStatus">
+                <div class="card-header">
+                    <div class="card-icon gradient-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    </div>
+                    <div class="card-title-group">
+                        <h2 class="card-title">GitHub Status</h2>
+                        <span class="card-subtitle">Live repository data</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="github-repos" id="reposList">
+                        <div class="loading-skeleton">
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line"></div>
+                            <div class="skeleton-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Tasks Card -->
+            <div class="card card-medium" id="activeTasks">
+                <div class="card-header">
+                    <div class="card-icon gradient-icon">
+                        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    </div>
+                    <div class="card-title-group">
+                        <h2 class="card-title">Active Tasks</h2>
+                        <span class="card-subtitle">From GitHub Issues</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <ul class="task-list" id="taskList">
+                        <li class="task-item loading">
+                            <span class="task-skeleton"></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Recent Activity Card -->
+            <div class="card card-medium" id="recentActivity">
+                <div class="card-header">
+                    <div class="card-icon gradient-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div class="card-title-group">
+                        <h2 class="card-title">Recent Activity</h2>
+                        <span class="card-subtitle">Latest commits & updates</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <ul class="activity-list" id="activityList">
+                        <li class="activity-item loading">
+                            <span class="activity-skeleton"></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Analytics Card -->
+            <div class="card card-full" id="analytics">
+                <div class="card-header">
+                    <div class="card-icon gradient-icon">
+                        <svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </div>
+                    <div class="card-title-group">
+                        <h2 class="card-title">Analytics</h2>
+                        <span class="card-subtitle">Performance metrics</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="analytics-grid">
+                        <div class="analytics-item">
+                            <span class="analytics-label">Commits</span>
+                            <span class="analytics-value" id="commitCount">0</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span class="analytics-label">Pull Requests</span>
+                            <span class="analytics-value" id="prCount">0</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span class="analytics-label">Issues</span>
+                            <span class="analytics-value" id="issueCount">0</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span class="analytics-label">Contributors</span>
+                            <span class="analytics-value" id="contributorCount">0</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section" id="projects">
+            <div class="section-header">
+                <h2 class="section-title">Projects</h2>
+                <p class="section-subtitle">Active ministry initiatives</p>
+            </div>
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Projects loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Tasks Section -->
+        <section class="section" id="tasks">
+            <div class="section-header">
+                <h2 class="section-title">Tasks</h2>
+                <p class="section-subtitle">GitHub issues & assignments</p>
+            </div>
+            <div class="tasks-container" id="tasksContainer">
+                <!-- Tasks loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Logs Section -->
+        <section class="section" id="logs">
+            <div class="section-header">
+                <h2 class="section-title">Activity Logs</h2>
+                <p class="section-subtitle">Daily operation records</p>
+            </div>
+            <div class="logs-container" id="logsContainer">
+                <div class="log-entry">
+                    <div class="log-time">2026-02-15 00:20</div>
+                    <div class="log-content">Dashboard initialized and connected to GitHub API</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <span class="footer-logo">👑 Kingdom Life</span>
+                <span class="footer-text">Operations Dashboard</span>
+            </div>
+            <div class="footer-center">
+                <span class="footer-status">
+                    <span class="status-dot online"></span>
+                    System Operational
+                </span>
+            </div>
+            <div class="footer-right">
+                <span class="footer-time" id="footerTime"></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
