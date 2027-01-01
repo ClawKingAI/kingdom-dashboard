@@ -1,0 +1,13 @@
+{
+  "name": "kingdom-dashboard-marketplace",
+  "owner": {
+    "name": "ClawKingAI"
+  },
+  "plugins": [
+    {
+      "name": "kingdom-dashboard",
+      "source": "./",
+      "description": "Real-time command center for Kingdom Life ministry operations. GitHub-integrated dashboard for tracking projects, tasks, and activity."
+    }
+  ]
+}
