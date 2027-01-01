@@ -1,0 +1,20 @@
+{
+  "name": "kingdom-dashboard-marketplace",
+  "interface": {
+    "displayName": "Kingdom Life Operations Dashboard"
+  },
+  "plugins": [
+    {
+      "name": "kingdom-dashboard",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

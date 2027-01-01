@@ -1,0 +1,10 @@
+{
+  "name": "kingdom-dashboard",
+  "title": "Kingdom Life Operations Dashboard",
+  "description": "Real-time command center for Kingdom Life ministry operations. GitHub-integrated dashboard for tracking projects, tasks, and activity.",
+  "version": null,
+  "repository": "https://github.com/ClawKingAI/kingdom-dashboard",
+  "owner": "ClawKingAI",
+  "discover_skills": true,
+  "skills": []
+}
